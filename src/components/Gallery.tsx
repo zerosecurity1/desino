@@ -40,9 +40,6 @@ export default function Gallery({ items }: GalleryProps) {
               loading="lazy"
               onClick={scrollToFooter}
             />
-            <figcaption className="p-2 text-xs text-[var(--muted)]">
-              {it.alt}
-            </figcaption>
           </figure>
         ))}
       </div>
