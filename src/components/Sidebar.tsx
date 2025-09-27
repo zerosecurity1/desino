@@ -5,6 +5,8 @@ import React from "react";
 type SidebarProps = {
   collapsed: boolean;
   onToggle: () => void;
+  mobileOpen?: boolean;
+  onCloseMobile?: () => void;
 };
 
 function NavIcon({ path }: { path: string }) {
@@ -30,15 +32,17 @@ const navItems = [
   { label: "Settings", icon: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm8.94 3a1 1 0 0 1 .06 1.9l-1.62.6c-.15.6-.37 1.17-.66 1.7l.83 1.56a1 1 0 0 1-1.28 1.37l-1.7-.63c-.5.32-1.03.58-1.6.78l-.26 1.8a1 1 0 0 1-1 .84h-2a1 1 0 0 1-1-.84l-.26-1.8c-.57-.2-1.1-.46-1.6-.78l-1.7.63a1 1 0 0 1-1.28-1.37l.83-1.56a8.1 8.1 0 0 1-.66-1.7l-1.62-.6A1 1 0 0 1 3.06 11l1.62-.6c.15-.6.37-1.17.66-1.7l-.83-1.56A1 1 0 0 1 5.79 5.8l1.7.63c.5-.32 1.03-.58 1.6-.78l.26-1.8A1 1 0 0 1 10.35 3h2a1 1 0 0 1 1 .84l.26 1.8c.57.2 1.1.46 1.6.78l1.7-.63a1 1 0 0 1 1.28 1.37l-.83 1.56c.29.53.51 1.1.66 1.7l1.62.6Z" },
 ];
 
-export default function Sidebar({ collapsed, onToggle }: SidebarProps) {
+export default function Sidebar({ collapsed, onToggle, mobileOpen = false, onCloseMobile }: SidebarProps) {
   return (
-    <aside
-      className={
-        "sticky left-0 top-0 h-screen bg-[var(--sidebar)] text-[var(--text)] border-r border-[var(--line)] transition-[width] duration-300 ease-in-out z-40 " +
-        (collapsed ? "w-[72px]" : "w-[256px]")
-      }
-      aria-label="Primary"
-    >
+    <>
+      {/* Desktop sidebar */}
+      <aside
+        className={
+          "hidden md:block sticky left-0 top-0 h-screen bg-[var(--sidebar)] text-[var(--text)] border-r border-[var(--line)] transition-[width] duration-300 ease-in-out z-40 " +
+          (collapsed ? "w-[72px]" : "w-[256px]")
+        }
+        aria-label="Primary"
+      >
       <div className="flex items-center justify-between px-4 h-14 border-b border-[var(--line)]">
         <div className="flex items-center gap-2">
           <span className="inline-block w-6 h-6 rounded-sm bg-[var(--accent)]" aria-hidden />
@@ -80,5 +84,52 @@ export default function Sidebar({ collapsed, onToggle }: SidebarProps) {
         </ul>
       </nav>
     </aside>
+
+      {/* Mobile drawer */}
+      <aside
+        className={
+          (mobileOpen ? "block" : "hidden") +
+          " md:hidden fixed left-0 top-0 h-screen w-[272px] bg-[var(--sidebar)] text-[var(--text)] border-r border-[var(--line)] z-50"
+        }
+        aria-label="Primary mobile"
+      >
+        <div className="flex items-center justify-between px-4 h-14 border-b border-[var(--line)]">
+          <div className="flex items-center gap-2">
+            <span className="inline-block w-6 h-6 rounded-sm bg-[var(--accent)]" aria-hidden />
+            <span className="font-semibold">Desino</span>
+          </div>
+          <button
+            onClick={onCloseMobile}
+            aria-label="Close sidebar"
+            className="rounded-md p-2 hover:bg-[var(--hover)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+          </button>
+        </div>
+        <nav className="py-3">
+          <ul className="flex flex-col gap-1">
+            {navItems.map((item) => (
+              <li key={item.label}>
+                <a href="#" className="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-[var(--muted)] hover:bg-[var(--hover)] hover:text-[var(--text)]">
+                  <NavIcon path={item.icon} />
+                  <span>{item.label}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </aside>
+
+      {/* Overlay */}
+      {mobileOpen && (
+        <button
+          aria-label="Close sidebar overlay"
+          onClick={onCloseMobile}
+          className="md:hidden fixed inset-0 bg-black/50 z-40"
+        />
+      )}
+    </>
   );
 }
