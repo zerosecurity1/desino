@@ -52,7 +52,7 @@ export default function ItemDetailPage() {
             <main className="px-5 md:px-6 py-6 grid lg:grid-cols-12 gap-6">
               <div className="lg:col-span-8">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={item.src} alt={item.alt} className="w-full h-auto rounded-lg border border-[var(--line)]/40" />
+                <img src={item.src} alt={item.alt} className="w-full h-auto max-h-screen object-contain rounded-lg border border-[var(--line)]/40" />
               </div>
               <aside className="lg:col-span-4 space-y-4">
                 <div>
