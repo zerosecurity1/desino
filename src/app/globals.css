@@ -6,10 +6,11 @@
   --text: #f7f7f7;
   --muted: #c8c8c8;
   --accent: #ffd400;
-  --line: #1e1e1e;
+  --line: #141414;
   --surface: #101010;
   --chip: #0f0f0f;
   --sidebar: #0b0b0b;
+  --hover: #131313;
 }
 
 @theme inline {
