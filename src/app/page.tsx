@@ -41,6 +41,7 @@ const allItems: GalleryItem[] = [
 
 export default function HomePage() {
   const [collapsed, setCollapsed] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const [query, setQuery] = useState("village");
 
   const filtered = useMemo(() => {
@@ -53,12 +54,22 @@ export default function HomePage() {
   return (
     <div className="min-h-screen h-screen bg-[var(--background)] text-[var(--text)] overflow-hidden">
       <div className="flex h-full">
-        <Sidebar collapsed={collapsed} onToggle={() => setCollapsed((v) => !v)} />
+        <Sidebar
+          collapsed={collapsed}
+          onToggle={() => setCollapsed((v) => !v)}
+          mobileOpen={mobileOpen}
+          onCloseMobile={() => setMobileOpen(false)}
+        />
 
         <div className="flex-1 flex flex-col">
-          <TopHeader query={query} resultsCount={filtered.length} onSearch={setQuery} />
+          <TopHeader
+            query={query}
+            resultsCount={filtered.length}
+            onSearch={setQuery}
+            onMenuClick={() => setMobileOpen(true)}
+          />
 
-          <div className="flex-1 overflow-y-auto">
+          <div id="content-scroll" className="flex-1 overflow-y-auto">
             <Gallery items={filtered} />
             <SiteFooter />
           </div>
