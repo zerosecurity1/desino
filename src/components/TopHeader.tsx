@@ -21,9 +21,19 @@ const categories = [
   "More",
 ];
 
+const subLinks = [
+  "Freepik tools",
+  "Enterprise",
+  "Get in touch",
+  "Cookies settings",
+  "Blog",
+  "Events",
+];
+
 export default function TopHeader({ query, resultsCount, onSearch, onMenuClick }: TopHeaderProps) {
   const [value, setValue] = useState("");
   const [open, setOpen] = useState(false);
+  const [activeCat, setActiveCat] = useState("All Images");
 
   const handleKey = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
@@ -61,7 +71,7 @@ export default function TopHeader({ query, resultsCount, onSearch, onMenuClick }
             <input
               aria-label="Search"
               placeholder="Search images, vectors, videos..."
-              className="w-full h-10 rounded-md bg-[var(--surface)] text-[var(--text)] placeholder:text-[var(--muted)] border border-[var(--line)]/60 px-3 pr-8 focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+              className="w-full h-10 rounded-md bg-[var(--surface)] text-[var(--text)] placeholder:text-[var(--muted)] border border-[var(--line)]/40 px-3 pr-8 focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
               value={value}
               onChange={(e) => setValue(e.target.value)}
               onKeyDown={handleKey}
@@ -73,7 +83,7 @@ export default function TopHeader({ query, resultsCount, onSearch, onMenuClick }
         <div className="pb-2 relative">
           <button
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex items-center gap-2 px-3 py-2 rounded-md bg-[var(--surface)] text-[var(--text)] border border-[var(--line)]/60"
+            className="inline-flex items-center gap-2 px-3 py-2 rounded-md bg-[var(--surface)] text-[var(--text)] border border-[var(--line)]/40"
             aria-haspopup="listbox"
             aria-expanded={open}
           >
@@ -85,13 +95,14 @@ export default function TopHeader({ query, resultsCount, onSearch, onMenuClick }
           {open && (
             <ul
               role="listbox"
-              className="absolute mt-2 w-64 max-h-64 overflow-auto no-scrollbar bg-[var(--surface)] border border-[var(--line)]/60 rounded-md shadow-lg z-10"
+              className="absolute mt-2 w-64 max-h-64 overflow-auto no-scrollbar bg-[var(--surface)] border border-[var(--line)]/40 rounded-md shadow-lg z-10"
             >
               {categories.map((c) => (
                 <li key={c}>
                   <button
                     role="option"
                     onClick={() => {
+                      setActiveCat(c);
                       onSearch(c.split(" ")[0].toLowerCase());
                       setOpen(false);
                     }}
@@ -116,28 +127,52 @@ export default function TopHeader({ query, resultsCount, onSearch, onMenuClick }
       <div className="hidden md:block">
         <div className="px-5 md:px-6">
           <div className="h-14 flex items-center gap-3">
-            <div className="relative w-full">
+            <div className="relative w-full flex-1">
               <input
                 aria-label="Search"
                 placeholder="Search images, vectors, videos..."
-                className="w-full h-10 rounded-md bg-[var(--surface)] text-[var(--text)] placeholder:text-[var(--muted)] border border-[var(--line)]/60 px-3 pr-8 focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+                className="w-full h-10 rounded-md bg-[var(--surface)] text-[var(--text)] placeholder:text-[var(--muted)] border border-[var(--line)]/40 px-3 pr-8 focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
                 value={value}
                 onChange={(e) => setValue(e.target.value)}
                 onKeyDown={handleKey}
               />
               <span className="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-[var(--muted)]">Enter</span>
             </div>
+            <div className="flex items-center gap-2">
+              <button aria-label="Notifications" className="p-2 rounded-md hover:bg-[var(--hover)]">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 17h5l-1.4-1.4A2 2 0 0 1 18 14V10a6 6 0 1 0-12 0v4c0 .53-.21 1.04-.59 1.41L4 17h5m6 0v1a3 3 0 1 1-6 0v-1m6 0H9" stroke="currentColor" strokeWidth="1.8"/></svg>
+              </button>
+              <button aria-label="Help" className="p-2 rounded-md hover:bg-[var(--hover)]">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2-3 4m.1 3h.01" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>
+              </button>
+              <button className="ml-1 h-10 px-4 rounded-md bg-[var(--accent)] text-black font-medium">Upload</button>
+            </div>
           </div>
 
-          <div className="flex items-center gap-3 overflow-x-auto no-scrollbar py-3 text-sm">
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-3 text-sm">
             {categories.map((c) => (
-              <a
+              <button
                 key={c}
-                href="#"
-                className="shrink-0 px-3 py-1.5 rounded-full border border-[var(--line)]/60 bg-[var(--chip)] text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                onClick={() => setActiveCat(c)}
+                className={
+                  "shrink-0 px-3 py-1.5 rounded-full " +
+                  (activeCat === c
+                    ? "bg-[var(--accent)] text-black"
+                    : "bg-transparent text-[var(--muted)] hover:text-[var(--text)]")
+                }
               >
                 {c}
-              </a>
+              </button>
+            ))}
+          </div>
+
+          <div className="h-1 flex items-center gap-2">
+            <div className="h-[2px] w-full bg-[var(--accent)] rounded" />
+          </div>
+
+          <div className="flex items-center gap-6 text-xs text-[var(--muted)] py-2">
+            {subLinks.map((s) => (
+              <a key={s} href="#" className="hover:text-[var(--accent)]">{s}</a>
             ))}
           </div>
         </div>
