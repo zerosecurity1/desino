@@ -2,7 +2,7 @@ import React from "react";
 
 export default function SiteFooter() {
   return (
-    <footer className="px-5 md:px-6 pt-8 pb-10 text-sm text-[var(--muted)]">
+    <footer id="site-footer" className="px-5 md:px-6 pt-8 pb-10 text-sm text-[var(--muted)]">
       <div className="border-t border-[var(--line)] pt-6 grid gap-3 md:grid-cols-3">
         <div className="space-y-2">
           <h3 className="text-[var(--text)] font-semibold">AI Suite</h3>
