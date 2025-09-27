@@ -3,8 +3,9 @@
 import React, { useMemo, useState } from "react";
 import Sidebar from "../components/Sidebar";
 import TopHeader from "../components/TopHeader";
-import Gallery, { type GalleryItem } from "../components/Gallery";
+import Gallery from "../components/Gallery";
 import SiteFooter from "../components/SiteFooter";
+import { items } from "../data/items";
 
 const allItems: GalleryItem[] = [
   { id: "1", src: "https://picsum.photos/seed/1001/900/600", w: 900, h: 600, tags: ["village", "nature", "landscape"], alt: "Village landscape - horizontal" },
@@ -46,7 +47,7 @@ export default function HomePage() {
 
   const filtered = useMemo(() => {
     const q = query.toLowerCase();
-    return allItems.filter(
+    return items.filter(
       (i) => i.alt.toLowerCase().includes(q) || i.tags.some((t) => t.includes(q))
     );
   }, [query]);

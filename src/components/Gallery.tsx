@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useRouter } from "next/navigation";
 
 export type GalleryItem = {
   id: string;
@@ -16,14 +17,7 @@ type GalleryProps = {
 };
 
 export default function Gallery({ items }: GalleryProps) {
-  const scrollToFooter = () => {
-    const scroller = document.getElementById("content-scroll");
-    if (scroller) {
-      scroller.scrollTo({ top: scroller.scrollHeight, behavior: "smooth" });
-    } else {
-      document.getElementById("site-footer")?.scrollIntoView({ behavior: "smooth" });
-    }
-  };
+  const router = useRouter();
 
   return (
     <section aria-label="Gallery" className="px-5 md:px-6 py-4">
@@ -38,7 +32,7 @@ export default function Gallery({ items }: GalleryProps) {
               alt={it.alt}
               className="w-full h-auto block transition-transform duration-200 ease-out hover:scale-[1.015] cursor-pointer"
               loading="lazy"
-              onClick={scrollToFooter}
+              onClick={() => router.push(`/item/${it.id}`)}
             />
           </figure>
         ))}
