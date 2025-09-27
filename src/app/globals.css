@@ -1,8 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0a0a0a;
+  --foreground: #f7f7f7;
+  --text: #f7f7f7;
+  --muted: #c8c8c8;
+  --accent: #ffd400;
+  --line: #1e1e1e;
+  --surface: #101010;
+  --chip: #0f0f0f;
+  --sidebar: #0b0b0b;
 }
 
 @theme inline {
@@ -12,11 +19,8 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html, body, #__next, :root {
+  height: 100%;
 }
 
 body {
@@ -24,3 +28,10 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/***** Utilities *****/
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Make figures avoid breaking in CSS columns */
+.break-inside-avoid { break-inside: avoid; }
